@@ -351,7 +351,7 @@ const [btcRate, setBtcRate] = useState<number | null>(null);
        <div className="flex gap-2 items-center">
   <div><FaArrowAltCircleRight className="text-blue-600" /></div>
   <div>
-    <p className="font-medium">BitFiat Capital Mining Plan</p>
+    <p className="font-medium">Vantrex Capital Mining Plan</p>
     <p className="text-sm text-gray-500">Start earning crypto daily with automated mining solutions</p>
   </div>
   <span className="text-xl text-gray-400">&gt;</span>
@@ -368,7 +368,7 @@ const [btcRate, setBtcRate] = useState<number | null>(null);
       <div className="bg-white rounded-xl shadow overflow-hidden">
   {/* Header */}
   <div className="bg-blue-800 text-white px-5 py-3 text-xl font-semibold">
-    BitFiat Capital
+    Vantrex Capital
   </div>
 
   {/* Main Content */}
@@ -392,9 +392,12 @@ const [btcRate, setBtcRate] = useState<number | null>(null);
   </div>
 
   {/* Footer Link */}
+ <Link to={'/overview'}>
   <div className="text-center text-blue-800 text-sm py-2 font-bold border-t cursor-pointer hover:bg-blue-50">
     OPEN NEW INVESTMENT
   </div>
+ </Link>
+ 
 </div>
 
     <div className="bg-white rounded-xl shadow overflow-hidden">
@@ -416,9 +419,10 @@ const [btcRate, setBtcRate] = useState<number | null>(null);
   </div>
 
   {/* Open New Investment CTA */}
+   <Link to={'/overview'}>
   <div className="text-center text-blue-800 text-sm py-2 font-bold border-t cursor-pointer hover:bg-blue-50 transition">
     OPEN NEW INVESTMENT
-  </div>
+  </div></Link>
 </div>
 
 
@@ -475,7 +479,7 @@ const [btcRate, setBtcRate] = useState<number | null>(null);
       </div>
 
      <p className="text-xs text-gray-500 text-center">
-  This dashboard displays the most up-to-date status of your earnings with BitFiat Capital's Crypto Mining Program.<br />
+  This dashboard displays the most up-to-date status of your earnings with Vantrex Capital's Crypto Mining Program.<br />
   Your mining contribution has been securely verified and processed on our blockchain network. For assistance or to request a payout, please contact your assigned account manager.
 </p>
 
@@ -504,18 +508,22 @@ const [btcRate, setBtcRate] = useState<number | null>(null);
         <p className="text-sm text-gray-600 mt-1">
           Get a comprehensive look at your day-to-day business.
         </p>
+   <Link to={'/history'}>
+
         <div className="mt-4 border-t pt-3">
           <p className="text-blue-800 text-sm  text-center font-bold cursor-pointer">VIEW CASH FLOW</p>
-        </div>
+        </div>  </Link>
       </div>
   <div className="bg-white rounded-xl shadow p-8  mb-[100px] px-5 py-3">
         <h2 className="text-xl font-bold">Link Your Accounts</h2>
         <p className="text-sm text-gray-600 mt-1">
          Access your Personal and Small Business accounts from this page.
         </p>
+   <Link to={'/settings'}>
+
         <div className="mt-4 border-t pt-3">
           <p className="text-blue-800 text-sm  text-center font-bold cursor-pointer">CREATE LINK</p>
-        </div>
+        </div> </Link>
       </div>
 
       <CoinGeckoWidget/>
