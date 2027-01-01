@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import {  Link, useNavigate } from "react-router-dom";
 import { FaArrowAltCircleRight,  FaSearch } from 'react-icons/fa';
 import axios from "axios";
+// import {  useLocation } from "react-router-dom";
 import {
   // FaSyncAlt,
   // FaEye,
@@ -41,7 +42,9 @@ interface Crypto {
 
 const Dashboard = () => {
   const navigate = useNavigate();
-
+const [inboxRead, setInboxRead] = useState(
+  localStorage.getItem("inboxRead") === "true"
+);
   // const [visibleTransactions, setVisibleTransactions] = useState(4);
   const [userAmount, setUserAmount] = useState<number>(0);
   const [userImage, setUserImage] = useState<string>("");
@@ -170,15 +173,26 @@ const [btcRate, setBtcRate] = useState<number | null>(null);
         {/* Top Right Icons */}
         <div className="flex gap-5 text-gray-500 text-xl items-center">
           {/* Inbox */}
-        <Link to='/inbox'> 
-        <div className="relative flex flex-col items-center cursor-pointer hover:text-black">
-            <FaEnvelope />
-            <span className="absolute -top-1 right-0 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
-              3
-            </span>
-            <span className="text-[10px] mt-1">Inbox</span>
-          </div>
-        </Link>  
+       
+<Link
+  to="/inbox"
+  onClick={() => {
+    localStorage.setItem("inboxRead", "true");
+    setInboxRead(true);
+  }}
+>
+  <div className="relative flex flex-col items-center cursor-pointer hover:text-black">
+    <FaEnvelope />
+
+    {!inboxRead && (
+      <span className="absolute -top-1 right-0 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
+        3
+      </span>
+    )}
+
+    <span className="text-[10px] mt-1">Inbox</span>
+  </div>
+</Link>
           {/* Products */}
           <div className="flex flex-col items-center cursor-pointer hover:text-black">
             <FaShoppingCart />
@@ -200,7 +214,7 @@ const [btcRate, setBtcRate] = useState<number | null>(null);
         <div className="text-blue-700 text-center border-b-2 border-blue-700  m-auto font-medium  py-2 px-4 text-[15px]">
           Accounts
         </div>
-        <div className="text-gray-500 text-center m-auto py-2 px-4 text-[15px]">Dashboard</div>
+        {/* <div className="text-gray-500 text-center m-auto py-2 px-4 text-[15px]">Dashboard</div> */}
       </div>
 
       {/* Search Bar */}
