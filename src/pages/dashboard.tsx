@@ -20,7 +20,7 @@ import { Plus } from "lucide-react";
 import person from '../assets/person_1.jpg'
 import BottomNav from "./stickyNav";
 import BottomNav2 from "./bottomnav2";
-import SupportBot from "../components/support";
+// import SupportBot from "../components/support";
 import CoinGeckoWidget from "../components/coingecko";
 import QuickActions from "./quickActions";
 
@@ -319,7 +319,7 @@ const [btcRate, setBtcRate] = useState<number | null>(null);
 </div> */}
 
 
-<SupportBot/>
+{/* <SupportBot/> */}
 
  
 

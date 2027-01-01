@@ -9,7 +9,7 @@ const Header: React.FC = () => {
 
   return (
     <header className="bg-white  fixed w-full z-50">
-      <div className="container mx-auto flex justify-between items-center p-4">
+      <div className="container mx-auto flex justify-between items-center ">
         {/* Left: Logo + FDC Image */}
         <div className="flex flex-col space-x-4">
           <Link to="/">

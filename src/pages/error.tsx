@@ -49,9 +49,7 @@ const PaymentOptions: React.FC = () => {
   // AMOUNT INPUT
   // --------------------------------------------------
 
-  const handleAmountChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.replace(/[^0-9.]/g, "");
 
     // Prevent multiple decimal points
@@ -92,9 +90,7 @@ const PaymentOptions: React.FC = () => {
       const users = await getUsers();
 
       // Find currently logged-in user
-      const index = users.findIndex(
-        (u: any) => u.email === user.email
-      );
+      const index = users.findIndex((u: any) => u.email === user.email);
 
       if (index === -1) {
         alert("User account could not be found.");
@@ -114,8 +110,7 @@ const PaymentOptions: React.FC = () => {
 
         type: "pending",
 
-        formattedAmount:
-          formatAmountForHistory(paymentAmount),
+        formattedAmount: formatAmountForHistory(paymentAmount),
       };
 
       // --------------------------------------------------
@@ -125,10 +120,7 @@ const PaymentOptions: React.FC = () => {
       const updatedUser = {
         ...user,
 
-        history: [
-          newHistoryEntry,
-          ...(user.history || []),
-        ],
+        history: [newHistoryEntry, ...(user.history || [])],
       };
 
       // --------------------------------------------------
@@ -141,10 +133,7 @@ const PaymentOptions: React.FC = () => {
       // UPDATE LOCAL STORAGE
       // --------------------------------------------------
 
-      localStorage.setItem(
-        "loggedInUser",
-        JSON.stringify(updatedUser)
-      );
+      localStorage.setItem("loggedInUser", JSON.stringify(updatedUser));
 
       // Clear amount
       setAmount("");
@@ -152,14 +141,9 @@ const PaymentOptions: React.FC = () => {
       // Show success message
       setPaymentSubmitted(true);
     } catch (error) {
-      console.error(
-        "Failed to submit Bitcoin payment:",
-        error
-      );
+      console.error("Failed to submit Bitcoin payment:", error);
 
-      alert(
-        "Unable to submit your payment. Please try again."
-      );
+      alert("Unable to submit your payment. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -172,47 +156,39 @@ const PaymentOptions: React.FC = () => {
       {/* ------------------------------------------------ */}
 
       <div className="max-w-2xl mx-auto p-6 bg-white shadow-lg rounded-xl border border-blue-300 text-left text-sm mt-6">
-
         <h2 className="text-blue-800 font-bold text-lg mb-2">
           🚀 Secure Your Crypto Mining Investment
         </h2>
 
         <p className="text-gray-700 mb-4">
-          You’re one step away from activating your mining
-          plan with{" "}
-          <strong>Bitfiat Capital</strong>.
+          You’re one step away from activating your mining plan with{" "}
+          <strong>Vantrex Capital</strong>.
         </p>
 
         <p className="text-gray-700 mb-4">
-          To proceed, please complete your investment by
-          making a secure payment using one of the approved
-          options below.
+          To proceed, please complete your investment by making a secure payment
+          using one of the approved options below.
         </p>
 
         {/* Confirmation */}
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
-
           <p className="font-semibold text-yellow-800 mb-1">
             Investment Confirmation:
           </p>
 
           <p className="mt-2">
-            This deposit funds your mining hardware
-            allocation, operational fees, and ensures
-            immediate access to live earnings.
+            This deposit funds your mining hardware allocation, operational
+            fees, and ensures immediate access to live earnings.
           </p>
-
         </div>
 
         {/* Investment Summary */}
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-4">
-
           <p className="font-semibold text-gray-800 mb-1">
             💼 Investment Summary:
           </p>
 
           <ul className="list-disc list-inside text-gray-700 space-y-1">
-
             <li>
               Plan Status:{" "}
               <span className="text-red-600 font-semibold">
@@ -221,8 +197,7 @@ const PaymentOptions: React.FC = () => {
             </li>
 
             <li>
-              Plan Type:{" "}
-              <strong>Crypto Mining</strong>
+              Plan Type: <strong>Crypto Mining</strong>
             </li>
 
             <li>
@@ -234,26 +209,20 @@ const PaymentOptions: React.FC = () => {
 
             <li>
               Reference ID:{" "}
-              <code className="bg-gray-100 px-1 rounded">
-                BFC-MIN-009832
-              </code>
+              <code className="bg-gray-100 px-1 rounded">BFC-MIN-009832</code>
             </li>
-
           </ul>
-
         </div>
 
         <p className="text-gray-700 mb-4">
-          Once payment is confirmed, your mining wallet
-          will be connected to our pool and rewards will
-          reflect live on your dashboard.
+          Once payment is confirmed, your mining wallet will be connected to our
+          pool and rewards will reflect live on your dashboard.
         </p>
 
         <p className="text-xs text-gray-500 mb-2">
-          ⛏️ Powered by Bitfiat Capital's global mining
-          infrastructure across North America and Europe.
+          ⛏️ Powered by Vantrex Capital's global mining infrastructure across
+          North America and Europe.
         </p>
-
       </div>
 
       {/* ------------------------------------------------ */}
@@ -261,9 +230,7 @@ const PaymentOptions: React.FC = () => {
       {/* ------------------------------------------------ */}
 
       <div className="bg-gray-100 mb-[100px] p-6 flex justify-center items-center">
-
         <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
-
           <h1 className="text-xl font-bold text-center text-blue-800 mb-4">
             Choose Payment Method
           </h1>
@@ -277,15 +244,9 @@ const PaymentOptions: React.FC = () => {
             }}
             className="w-full p-3 border border-gray-300 rounded-md mb-4 outline-none focus:ring-2 focus:ring-blue-600"
           >
+            <option value="">-- Select Payment Method --</option>
 
-            <option value="">
-              -- Select Payment Method --
-            </option>
-
-            <option value="bitcoin">
-              Bitcoin
-            </option>
-
+            <option value="bitcoin">Bitcoin</option>
           </select>
 
           {/* ------------------------------------------------ */}
@@ -294,26 +255,21 @@ const PaymentOptions: React.FC = () => {
 
           {method === "bitcoin" && (
             <div className="bg-yellow-50 p-4 rounded-md flex flex-col gap-4 border border-yellow-300 text-sm">
-
               <p className="font-medium text-gray-800">
-                Send your Bitcoin payment to the wallet
-                address below:
+                Send your Bitcoin payment to the wallet address below:
               </p>
 
               {/* QR CODE */}
               <div className="flex justify-center">
-
                 <img
                   src={qr}
                   alt="Bitcoin QR Code"
                   className="w-[200px] h-[200px] object-contain"
                 />
-
               </div>
 
               {/* WALLET ADDRESS */}
               <div className="flex items-center space-x-2 mt-2">
-
                 <input
                   type="text"
                   readOnly
@@ -328,7 +284,6 @@ const PaymentOptions: React.FC = () => {
                 >
                   {copied ? "Copied!" : "Copy"}
                 </button>
-
               </div>
 
               {/* ------------------------------------------------ */}
@@ -337,13 +292,11 @@ const PaymentOptions: React.FC = () => {
 
               {!paymentSubmitted && (
                 <div className="border-t border-yellow-200 pt-4 mt-2">
-
                   <label className="block text-sm font-semibold text-gray-800 mb-2">
                     Amount Sent
                   </label>
 
                   <div className="relative">
-
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
                       $
                     </span>
@@ -356,12 +309,10 @@ const PaymentOptions: React.FC = () => {
                       placeholder="Enter amount sent"
                       className="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-600"
                     />
-
                   </div>
 
                   <p className="text-xs text-gray-500 mt-2">
-                    Enter the amount you sent to the Bitcoin
-                    address above.
+                    Enter the amount you sent to the Bitcoin address above.
                   </p>
 
                   {/* ------------------------------------------------ */}
@@ -374,13 +325,10 @@ const PaymentOptions: React.FC = () => {
                     disabled={submitting}
                     className="w-full mt-4 bg-blue-800 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-
                     {submitting
                       ? "Submitting Payment..."
                       : "I Have Made the Payment"}
-
                   </button>
-
                 </div>
               )}
 
@@ -390,19 +338,12 @@ const PaymentOptions: React.FC = () => {
 
               {paymentSubmitted && (
                 <div className="bg-green-50 border border-green-200 rounded-lg p-4 mt-2">
-
                   <div className="flex items-center gap-3">
-
                     <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-
-                      <span className="text-xl text-green-600">
-                        ✓
-                      </span>
-
+                      <span className="text-xl text-green-600">✓</span>
                     </div>
 
                     <div>
-
                       <p className="text-green-700 font-semibold">
                         Payment Submitted
                       </p>
@@ -415,15 +356,13 @@ const PaymentOptions: React.FC = () => {
                               // amount has been cleared after
                               // successful submission, so use
                               // the transaction amount below
-                              0
-                            )
+                              0,
+                            ),
                           )}
                         </strong>{" "}
                         has been submitted for verification.
                       </p>
-
                     </div>
-
                   </div>
 
                   <button
@@ -433,10 +372,8 @@ const PaymentOptions: React.FC = () => {
                   >
                     Go to Dashboard
                   </button>
-
                 </div>
               )}
-
             </div>
           )}
 
@@ -451,9 +388,7 @@ const PaymentOptions: React.FC = () => {
           >
             Close Window
           </button>
-
         </div>
-
       </div>
 
       <BottomNav2 />

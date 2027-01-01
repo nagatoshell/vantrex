@@ -11,7 +11,7 @@ import {
 
 import BottomNav from "../pages/stickyNav";
 import BottomNav2 from "../pages/bottomnav2";
-import SupportBot from "./support";
+// import SupportBot from "./support";
 
 type Message = {
   id: number;
@@ -315,7 +315,7 @@ const InboxPage: React.FC = () => {
 
       <BottomNav />
       <BottomNav2 />
-      <SupportBot />
+      {/* <SupportBot /> */}
     </>
   );
 };

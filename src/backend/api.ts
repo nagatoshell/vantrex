@@ -24,7 +24,7 @@ export type Transaction = {
 
 
 // JSON Bin setup
-const BIN_ID = "687219ca5367607742c08e11";
+const BIN_ID = "6b37601a27a63f3294e7545c";
 const API_KEY = "$2a$10$yti1izYQ7PKY9IhwxrQiuuIk8TZDdxM6nzYFnduMOvJtKIdyRhBB.";
 const BASE_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
 
